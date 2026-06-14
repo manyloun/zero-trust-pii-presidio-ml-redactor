@@ -1,0 +1,19 @@
+convert:
+  cmd: python -m weasel run convert
+  script:
+    - python scripts/prepare_data.py
+  deps: []
+  outs: []
+train:
+  cmd: python -m weasel run train
+  script:
+    - python -m spacy train configs/config.cfg --output model/project_ner --paths.train
+      training/train.spacy --paths.dev training/dev.spacy
+  deps: []
+  outs: []
+evaluate:
+  cmd: python -m weasel run evaluate
+  script:
+    - python -m spacy evaluate model/project_ner/model-best training/dev.spacy
+  deps: []
+  outs: []

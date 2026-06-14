@@ -1,0 +1,4 @@
+{"text": "The Falcon Ridge project is delayed.", "tokens": {"orth": ["The","Falcon","Ridge","project","is","delayed","."], "ner": ["O","B-PROJECT_NAME","I-PROJECT_NAME","O","O","O","O"]}}
+{"text": "We approved funding for Operation Blue Sky.", "tokens": {"orth": ["We","approved","funding","for","Operation","Blue","Sky","."], "ner": ["O","O","O","O","B-PROJECT_NAME","I-PROJECT_NAME","I-PROJECT_NAME","O"]}}
+{"text": "Initiative Orion will start next quarter.", "tokens": {"orth": ["Initiative","Orion","will","start","next","quarter","."], "ner": ["B-PROJECT_NAME","I-PROJECT_NAME","O","O","O","O","O"]}}
+{"text": "Migration plan for Project Redwood is ready.", "tokens": {"orth": ["Migration","plan","for","Project","Redwood","is","ready","."], "ner": ["O","O","O","B-PROJECT_NAME","I-PROJECT_NAME","O","O","O"]}}

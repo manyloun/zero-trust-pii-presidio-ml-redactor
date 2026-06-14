@@ -1,0 +1,37 @@
+name: project_ner
+version: 1.0.0
+description: "Custom NER model for PROJECT_NAME entity"
+
+vars:
+  config: "configs/config.cfg"
+  train: "training/train.spacy"
+  dev: "training/dev.spacy"
+  output: "model/project_ner"
+
+directories:
+  - configs
+  - training
+  - assets
+  - model
+
+workflows:
+  all:
+    - convert
+    - train
+    - evaluate
+
+commands:
+  - name: convert
+    help: "Convert JSONL to spaCy binary format"
+    script:
+      - python scripts/prepare_data.py
+
+  - name: train
+    help: "Train the NER model"
+    script:
+      - python -m spacy train ${vars.config} --output ${vars.output} --paths.train ${vars.train} --paths.dev ${vars.dev}
+
+  - name: evaluate
+    help: "Evaluate the trained model"
+    script:
+      - python -m spacy evaluate ${vars.output}/model-best ${vars.dev}
